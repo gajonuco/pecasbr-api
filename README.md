@@ -2,7 +2,7 @@
 
 [![CI](https://github.com/gajonuco/pecasbr-api/actions/workflows/ci.yml/badge.svg)](https://github.com/gajonuco/pecasbr-api/actions/workflows/ci.yml)
 
-API backend para um e-commerce de moda feminina, com catálogo de produtos (com variações de cor/tamanho e estoque), conta de cliente com endereços, carrinho/pedido, integração de pagamento via Asaas, notificações em tempo real (WebSocket e Firebase) e um painel administrativo com controle de acesso por papéis.
+API backend para um e-commerce de moda feminina, com catálogo de produtos (com variações de cor/tamanho e estoque), conta de cliente com endereços, carrinho/pedido, integração de pagamento via Asaas, notificações em tempo real (WebSocket e Firebase), agente de atendimento com IA (Gemini via LangChain4j) e um painel administrativo com controle de acesso por papéis.
 
 O pacote base do código é `com.gajonuco.pecasbr` e a classe principal é `PecasBrApplication`.
 
@@ -19,6 +19,7 @@ A API expõe endpoints REST para:
 - notificações push via Firebase Cloud Messaging (estoque baixo/crítico/zerado, pagamento confirmado) e WebSocket/STOMP para o painel administrativo
 - aviso de novo pedido via bot do Telegram
 - controle de acesso por papéis (RBAC): `ADMIN`, `VENDEDOR` (equipe interna) e `CLIENTE` (loja)
+- agente conversacional de atendimento (`POST /agente/mensagem`, público): consulta o catálogo por *tools* e sugere ações (como adicionar ao carrinho) que o frontend executa
 - cadastro de fretes, formas de pagamento e fluxo financeiro (registros a pagar/receber)
 
 ---
@@ -28,13 +29,13 @@ A API expõe endpoints REST para:
 A aplicação segue um padrão clássico em camadas:
 
 - `controller/` — adaptadores HTTP REST e webhooks
-- `service/` — lógica de negócio e regras de domínio
+- `service/` — lógica de negócio e regras de domínio (inclui o agente de IA: `AgenteService`, `GeminiAssistant`, `CatalogoTools` e `AcaoSugeridaHolder`)
 - `dao/` — interfaces `JpaRepository` com consultas customizadas
 - `model/` — entidades JPA e relacionamento de dados
 - `dto/` — contratos de API e payloads específicos
 - `integration/` — integração com serviços externos (Asaas: DTOs e serviço dedicado)
 - `security/` — JWT (`JWTTokenUtil`), filtro de autenticação (`TokenFilter`) e configuração de segurança
-- `config/` — WebSocket, CORS/recursos estáticos (`WebConfig`) e inicialização do Firebase
+- `config/` — WebSocket, CORS/recursos estáticos (`WebConfig`), inicialização do Firebase e cliente Gemini (`GeminiConfig`)
 - `exception/` — exceções de domínio (`ClienteJaCadastradoException`, `EnderecoNaoEncontradoException`)
 
 ---
@@ -50,9 +51,10 @@ A aplicação segue um padrão clássico em camadas:
 - Spring Validation (`@Valid`)
 - Thymeleaf
 - Firebase Admin SDK (Cloud Messaging)
+- LangChain4j 1.22 + Google Gemini (agente de atendimento; modelo padrão `gemini-3.1-flash-lite`, configurável por `GEMINI_MODEL_NAME`)
 - JWT (`jjwt`, com `java-jwt` também na dependência)
-- MapStruct
-- Lombok
+- MapStruct (declarado no `pom.xml`, mas ainda não usado no código)
+- Lombok (declarado no `pom.xml`, mas ainda não usado no código)
 - Springdoc OpenAPI
 - `spring-dotenv` (carrega variáveis de um arquivo `.env` local)
 - MySQL (driver padrão) / PostgreSQL (disponível no classpath)
@@ -126,6 +128,17 @@ A aplicação segue um padrão clássico em camadas:
 
 - Webhook oficial e validado: `POST /webhook/asaas`, que exige o header `asaas-access-token` comparado em tempo constante com `ASAAS_WEBHOOK_TOKEN_*` (`MessageDigest.isEqual`), conforme `docs/adr/0001-...`. Eventos tratados: `PAYMENT_CONFIRMED` e `PAYMENT_RECEIVED`; o pedido correspondente (por `asaasPaymentId`) é marcado como `PAGO` uma única vez (não reprocessa se já estiver pago), com notificação por Firebase e WebSocket.
 - Também existe `POST /createPayment` e `POST /webhook` em `IntegracaoController`, que geram/recebem eventos Asaas de forma mais simples (sem validação de token) e publicam no tópico WebSocket `/topic/payment`. **Ponto de atenção:** este segundo webhook, mais antigo, não tem a verificação de assinatura aplicada em `/webhook/asaas` — vale avaliar se ainda é necessário ou se deve ser removido/alinhado ao padrão do ADR 0001.
+
+---
+
+## Agente de atendimento (IA)
+
+- `POST /agente/mensagem` (público, `permitAll`): recebe `sessionId` (obrigatório), `mensagem` (até 2000 caracteres) e, opcionalmente, `resultadoAcao`; exige `mensagem` ou `resultadoAcao`.
+- Fluxo: `AgenteController` → `AgenteService` → `GeminiAssistant` (interface LangChain4j com o prompt de sistema em `@SystemMessage`), que usa as *tools* de `CatalogoTools`: `consultarProdutosPorNome`, `consultarProdutoPorId`, `consultarProdutosPorCategoria`, `consultarVariacoesDoProduto` e `sugerirAdicaoAoCarrinho`.
+- O agente apenas consulta o catálogo e **sugere** ações (`AcaoSugerida`, hoje só `ADICIONAR_CARRINHO`); quem executa é o frontend, que devolve o resultado em `resultadoAcao`.
+- Memória de conversa por `sessionId` (janela de 20 mensagens, mantida em memória no processo).
+- Erros: `429` quando o Gemini limita a taxa e `503` nos demais casos.
+- Configuração: `GEMINI_API_KEY` (obrigatória) e `GEMINI_MODEL_NAME` (opcional).
 
 ---
 
@@ -236,6 +249,10 @@ A aplicação segue um padrão clássico em camadas:
 - `POST /api/notifications/subscribe`
 - `POST /api/notifications/unsubscribe`
 
+### Agente de atendimento (IA)
+
+- `POST /agente/mensagem` — público; corpo com `sessionId`, `mensagem` e/ou `resultadoAcao`
+
 ### Pagamentos e webhooks (Asaas)
 
 - `POST /webhook/asaas` — webhook validado (ver seção de segurança)
@@ -266,8 +283,15 @@ TELEGRAM_CHAT_ID=
 TELEGRAM_BOT_URL=
 
 ASAAS_URL=
-ASAAS_API_KEY=
-ASAAS_WEBHOOK_TOKEN=
+# Perfil dev (sandbox)
+ASAAS_API_KEY_SANDBOX=
+ASAAS_WEBHOOK_TOKEN_SANDBOX=
+# Perfil prod
+ASAAS_API_KEY_PROD=
+ASAAS_WEBHOOK_TOKEN_PROD=
+
+GEMINI_API_KEY=
+GEMINI_MODEL_NAME=
 
 APP_PUBLIC_URL=
 
@@ -278,7 +302,13 @@ SSL_KEYSTORE_PASSWORD=
 JWT_SECRET=
 
 IMAGES_DIR=
+IMAGES_BASE_URL=
+
+# Apenas testes (senha do MySQL usado pelo perfil `test`)
+TEST_DB_PASSWORD=
 ```
+
+Variáveis que não têm valor padrão nos arquivos `application*.properties` (a maioria dos segredos) são obrigatórias: se faltar uma, o contexto do Spring não sobe.
 
 O perfil ativo é controlado por `SPRING_PROFILES_ACTIVE` (padrão: `dev`). Os perfis `dev` e `prod` têm arquivos próprios (`application-dev.properties`, `application-prod.properties`) com URLs de banco, chave do Asaas (sandbox vs. produção), nível de log e, no caso de `prod`, configuração de SSL (`server.ssl.*`) embutida no Tomcat.
 
@@ -300,12 +330,13 @@ java -jar target/java-0.0.1-SNAPSHOT.jar
 
 - `server.port` (`8080` em `dev`, `8443` em `prod`)
 - `spring.datasource.url` / `username` / `password` / `driver-class-name`
-- `spring.jpa.hibernate.ddl-auto` (`update` em ambos os perfis — ver observação abaixo)
+- `spring.jpa.hibernate.ddl-auto` (`validate` em `dev`, `update` em `prod` e `create-drop` no perfil `test` — ver observação abaixo)
 - `app.public-url` — usada em CORS e nos links gerados pelas notificações do Firebase
 - `app.images-dir` / `app.images-base-url` — diretório local e URL base para upload/serviço de imagens (`WebConfig` expõe `GET /images/**`)
 - `jwt.secret`
 - `telegrambot_url`, `telegrambot_chat_id`, `telegrambot_msg`
 - `asaas.url`, `asaas.apikey`, `asaas.webhook.token`
+- `gemini.api-key`, `gemini.model-name`
 - `springdoc.packagesToScan`
 - `firebase.enabled` (opcional; padrão `true`)
 
@@ -327,19 +358,24 @@ Scripts de migração de banco relevantes (executados manualmente em produção,
 
 - Swagger UI: `http://localhost:8080/swagger-ui.html` (ou `/v3/api-docs` para o JSON OpenAPI)
 - Testes: `./mvnw test`
-- Testes cobrem, entre outros: `PedidoController`, `AsaasWebhookController`, `ClienteServiceImpl`, `EnderecoServiceImpl`, `PedidoServiceImpl`, `Peca` (regras de estoque/variação), `Cliente`/`Endereco`, `JWTTokenUtil` e a integração com Asaas (`AsaasServiceImplTest`)
-- CI (`.github/workflows/ci.yml`): compila, sobe um MySQL de serviço, roda os testes e executa o Checkstyle (regras do Google Java Style) sem bloquear o build em caso de violação
+- Testes cobrem, entre outros: `PedidoController`, `AsaasWebhookController`, `AgenteController`, `ClienteServiceImpl`, `EnderecoServiceImpl`, `PedidoServiceImpl`, `CatalogoTools`, `GeminiConfig` (memória por sessão), `Peca` (regras de estoque/variação), `Cliente`/`Endereco`, `JWTTokenUtil` e a integração com Asaas (`AsaasServiceImplTest`)
+- O único teste que sobe o contexto completo (`PecasBrApplicationTest`, perfil `test`) precisa de um MySQL local com o banco `db_projetoreal_test` e da variável `TEST_DB_PASSWORD`; os demais não precisam de banco
+- CI (`.github/workflows/ci.yml`): compila, sobe um MySQL de serviço (a senha descartável fica em `TEST_DB_PASSWORD`, no próprio `ci.yml`), roda os testes e executa o Checkstyle (regras do Google Java Style) sem bloquear o build em caso de violação
 
 ---
 
 ## Pontos de atenção
 
 - `/webhook` (em `IntegracaoController`) convive com `/webhook/asaas` (em `AsaasWebhookController`); apenas o segundo valida a origem da notificação (ADR 0001) — vale revisar se o primeiro ainda é necessário.
-- `spring.jpa.hibernate.ddl-auto=update` está ativo também no perfil `prod`, embora os comentários em `docs/migrations/` já assumam `validate` em produção (migração manual de schema); os dois não estão alinhados hoje.
+- `spring.jpa.hibernate.ddl-auto=update` está ativo no perfil `prod` (em `dev` já é `validate`), embora os comentários em `docs/migrations/` assumam `validate` em produção (migração manual de schema); os dois não estão alinhados hoje.
 - `UploadServiceImpl` grava arquivos no filesystem local (`app.images-dir`); já é configurável por variável de ambiente, mas ainda é sensível ao storage do host em deploys efêmeros/em contêiner.
 - Captura genérica de `Exception` em vários controllers (`ClienteController`, `FreteController`, `FormaPagamentoController` etc.) com `ex.printStackTrace()`/`System.out.println`, em vez de tratamento consistente de erros (ex.: `@ControllerAdvice`).
 - Uso de inteiros para status de `Pedido` (em vez de enum) e setters com `System.out.println` de debug remanescentes (ex.: `Peca#setEstoqueCritico`).
 - Nomes como `Peca` e `CategoriaPeca` ainda carregam o histórico do projeto (nome anterior do pacote, `pecasbr`), mas o domínio atual é moda feminina.
+- Lombok e MapStruct estão no `pom.xml` (com annotation processors configurados), mas nenhum arquivo do código os utiliza; vale remover ou passar a usar.
+- `POST /agente/mensagem` é público e não tem controle de taxa ou de custo próprio (apenas trata o `RateLimitException` do provedor). Além disso, `GeminiConfig` mantém `logRequestsAndResponses(true)`, embora o comentário ao lado diga para nunca logar prompts/respostas com dados do cliente.
+- Seis controllers declaram `@CrossOrigin` com origem `*`, o que diverge da política de CORS restrita descrita acima.
+- 68 arquivos `.java` começam com o cabeçalho "Decompiled with CFR", resquício de descompilação; é ruído para leitura e para ferramentas de IA.
 
 ## Próximos passos sugeridos
 
@@ -362,5 +398,7 @@ Scripts de migração de banco relevantes (executados manualmente em produção,
 - `src/main/java/com/gajonuco/pecasbr/controller/PecaVariacaoController.java`
 - `src/main/java/com/gajonuco/pecasbr/controller/EnderecoController.java`
 - `src/main/java/com/gajonuco/pecasbr/controller/AsaasWebhookController.java`
+- `src/main/java/com/gajonuco/pecasbr/controller/AgenteController.java`
+- `src/main/java/com/gajonuco/pecasbr/config/GeminiConfig.java`
 - `src/main/resources/application.properties` (+ `application-dev.properties`, `application-prod.properties`, `application.properties.example`)
 - `docs/adr/`
