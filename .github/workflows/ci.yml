@@ -10,6 +10,11 @@ on:
     branches:
       - main
 
+env:
+  # Senha do MySQL de serviço: descartável, existe só durante este job.
+  # Nunca coloque aqui uma senha que seja usada em outro lugar.
+  TEST_DB_PASSWORD: ci-mysql-descartavel
+
 jobs:
   build-and-test:
     runs-on: ubuntu-latest
@@ -20,7 +25,7 @@ jobs:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: db_projetoreal_test
           MYSQL_USER: springuser
-          MYSQL_PASSWORD: 26623933Gn##
+          MYSQL_PASSWORD: ${{ env.TEST_DB_PASSWORD }}
         ports:
           - 3306:3306
         options: >-
@@ -44,7 +49,7 @@ jobs:
 
       - name: Testar conexão MySQL
         run: |
-          mysql -h 127.0.0.1 -P 3306 -u springuser -p'26623933Gn##' -e "SELECT USER(), CURRENT_USER();"
+          mysql -h 127.0.0.1 -P 3306 -u springuser -p"$TEST_DB_PASSWORD" -e "SELECT USER(), CURRENT_USER();"
          
 
       - name: Rodar testes
