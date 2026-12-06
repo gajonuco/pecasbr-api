@@ -9,17 +9,32 @@ updates:
     commit-message:
       prefix: "chore(deps)"
     groups:
-      maven-minor-patch:
+      # Só patch é agrupado. Atualização minor vem em PR próprio, para uma
+      # falha não bloquear as demais.
+      maven-patch:
         patterns:
           - "*"
         update-types:
-          - "minor"
           - "patch"
     ignore:
-      # Versão maior (ex.: Spring Boot 3 para 4) vira issue própria, planejada.
+      # Versão maior de qualquer dependência vira issue própria, planejada.
       - dependency-name: "*"
         update-types:
           - "version-update:semver-major"
+      # Em 0.x (JJWT) a versão minor já quebra a API; no Spring Boot, a minor
+      # muda muita coisa. Ambos sobem por issue planejada, não pelo Dependabot.
+      - dependency-name: "io.jsonwebtoken:jjwt-api"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "io.jsonwebtoken:jjwt-impl"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "io.jsonwebtoken:jjwt-jackson"
+        update-types:
+          - "version-update:semver-minor"
+      - dependency-name: "org.springframework.boot:spring-boot-starter-parent"
+        update-types:
+          - "version-update:semver-minor"
 
   - package-ecosystem: "github-actions"
     directory: "/"
