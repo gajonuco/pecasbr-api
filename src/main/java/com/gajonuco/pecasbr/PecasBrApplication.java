@@ -1,12 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.OficinaMecanicaApplication
- *  org.springframework.boot.SpringApplication
- *  org.springframework.boot.autoconfigure.SpringBootApplication
- *  org.springframework.scheduling.annotation.EnableScheduling
- */
 package com.gajonuco.pecasbr;
 
 import org.springframework.boot.SpringApplication;

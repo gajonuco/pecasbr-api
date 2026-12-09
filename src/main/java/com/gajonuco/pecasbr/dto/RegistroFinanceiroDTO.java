@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dto.RegistroFinanceiroDTO
- *  com.gajonuco.pecasbr.model.FormaPagamento
- *  com.gajonuco.pecasbr.model.Pedido
- */
 package com.gajonuco.pecasbr.dto;
 
 import com.gajonuco.pecasbr.model.FormaPagamento;

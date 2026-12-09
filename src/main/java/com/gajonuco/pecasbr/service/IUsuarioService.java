@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.model.Usuario
- *  com.gajonuco.pecasbr.service.IUsuarioService
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.model.Usuario;

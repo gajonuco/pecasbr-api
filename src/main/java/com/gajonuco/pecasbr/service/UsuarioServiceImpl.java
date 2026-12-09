@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.UsuarioDAO
- *  com.gajonuco.pecasbr.model.Usuario
- *  com.gajonuco.pecasbr.service.IUsuarioService
- *  com.gajonuco.pecasbr.service.UsuarioServiceImpl
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.stereotype.Component
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dao.UsuarioDAO;

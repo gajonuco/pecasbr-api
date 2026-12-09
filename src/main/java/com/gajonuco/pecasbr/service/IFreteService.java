@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.model.Frete
- *  com.gajonuco.pecasbr.service.IFreteService
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.model.Frete;

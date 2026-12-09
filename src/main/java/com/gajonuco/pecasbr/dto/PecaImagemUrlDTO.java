@@ -1,9 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dto.PecaImagemUrlDTO
- */
 package com.gajonuco.pecasbr.dto;
 
 public class PecaImagemUrlDTO {

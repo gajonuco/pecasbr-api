@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.controller.IntegracaoController
- *  com.gajonuco.pecasbr.dto.DTOConfirmation
- *  com.gajonuco.pecasbr.integration.dto.DTOPagamentoRequest
- *  com.gajonuco.pecasbr.integration.dto.DTOResponse
- *  com.gajonuco.pecasbr.integration.service.IAsaasService
- *  org.springframework.http.ResponseEntity
- *  org.springframework.messaging.simp.SimpMessagingTemplate
- *  org.springframework.web.bind.annotation.PostMapping
- *  org.springframework.web.bind.annotation.RequestBody
- *  org.springframework.web.bind.annotation.RestController
- */
 package com.gajonuco.pecasbr.controller;
 
 import com.gajonuco.pecasbr.dto.DTOConfirmation;

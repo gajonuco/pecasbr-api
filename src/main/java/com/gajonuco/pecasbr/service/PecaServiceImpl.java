@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.CategoriaPecaDAO
- *  com.gajonuco.pecasbr.dao.PecaDAO
- *  com.gajonuco.pecasbr.dto.FiltroRankingProdutosDTO
- *  com.gajonuco.pecasbr.dto.ProdutoMaisPedidoDTO
- *  com.gajonuco.pecasbr.model.CategoriaPeca
- *  com.gajonuco.pecasbr.model.Peca
- *  com.gajonuco.pecasbr.service.IPecaService
- *  com.gajonuco.pecasbr.service.PecaServiceImpl
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.data.domain.Page
- *  org.springframework.data.domain.PageRequest
- *  org.springframework.data.domain.Pageable
- *  org.springframework.stereotype.Component
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dao.CategoriaPecaDAO;

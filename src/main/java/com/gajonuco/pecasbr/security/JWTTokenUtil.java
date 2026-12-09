@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.model.Usuario
- *  com.gajonuco.pecasbr.security.JWTTokenUtil
- *  io.jsonwebtoken.Claims
- *  io.jsonwebtoken.Jws
- *  io.jsonwebtoken.Jwts
- *  io.jsonwebtoken.SignatureAlgorithm
- *  io.jsonwebtoken.security.Keys
- *  jakarta.servlet.http.HttpServletRequest
- *  org.springframework.security.authentication.UsernamePasswordAuthenticationToken
- *  org.springframework.security.core.Authentication
- */
 package com.gajonuco.pecasbr.security;
 
 import com.gajonuco.pecasbr.model.Cliente;
@@ -37,9 +22,6 @@ import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.stereotype.Component;
 
-/*
- * Exception performing whole class analysis ignored.
- */
 @Component
 public class JWTTokenUtil {
 

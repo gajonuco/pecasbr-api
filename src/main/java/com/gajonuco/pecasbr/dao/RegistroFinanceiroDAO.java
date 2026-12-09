@@ -1,13 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.RegistroFinanceiroDAO
- *  com.gajonuco.pecasbr.dto.ItemFinanceiroDTO
- *  com.gajonuco.pecasbr.model.RegistroFinanceiro
- *  org.springframework.data.jpa.repository.Query
- *  org.springframework.data.repository.CrudRepository
- */
 package com.gajonuco.pecasbr.dao;
 
 import com.gajonuco.pecasbr.dto.ItemFinanceiroDTO;

@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.fasterxml.jackson.annotation.JsonIgnore
- *  com.fasterxml.jackson.annotation.JsonProperty
- *  com.gajonuco.pecasbr.model.CategoriaPeca
- *  com.gajonuco.pecasbr.model.Peca
- *  com.gajonuco.pecasbr.model.PecaImagem
- *  com.gajonuco.pecasbr.model.PecaVariacao
- *  jakarta.persistence.CascadeType
- *  jakarta.persistence.Column
- *  jakarta.persistence.Entity
- *  jakarta.persistence.FetchType
- *  jakarta.persistence.GeneratedValue
- *  jakarta.persistence.GenerationType
- *  jakarta.persistence.Id
- *  jakarta.persistence.JoinColumn
- *  jakarta.persistence.ManyToOne
- *  jakarta.persistence.OneToMany
- *  jakarta.persistence.OrderBy
- *  jakarta.persistence.Table
- */
 package com.gajonuco.pecasbr.model;
 
 import com.fasterxml.jackson.annotation.JsonIgnore;

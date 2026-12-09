@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.model.FormaPagamento
- *  com.gajonuco.pecasbr.model.Pedido
- *  com.gajonuco.pecasbr.model.RegistroFinanceiro
- *  jakarta.persistence.Column
- *  jakarta.persistence.Entity
- *  jakarta.persistence.GeneratedValue
- *  jakarta.persistence.GenerationType
- *  jakarta.persistence.Id
- *  jakarta.persistence.JoinColumn
- *  jakarta.persistence.ManyToOne
- *  jakarta.persistence.Table
- */
 package com.gajonuco.pecasbr.model;
 
 import jakarta.persistence.Column;

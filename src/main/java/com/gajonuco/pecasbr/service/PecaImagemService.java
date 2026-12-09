@@ -1,18 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.PecaDAO
- *  com.gajonuco.pecasbr.dao.PecaImagemDAO
- *  com.gajonuco.pecasbr.dto.PecaImagemDTO
- *  com.gajonuco.pecasbr.dto.ReordenarImagensDTO
- *  com.gajonuco.pecasbr.model.Peca
- *  com.gajonuco.pecasbr.model.PecaImagem
- *  com.gajonuco.pecasbr.service.IUploadService
- *  com.gajonuco.pecasbr.service.PecaImagemService
- *  org.springframework.stereotype.Component
- *  org.springframework.transaction.annotation.Transactional
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dao.PecaDAO;

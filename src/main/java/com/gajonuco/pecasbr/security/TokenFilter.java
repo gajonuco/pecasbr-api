@@ -1,19 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.security.JWTTokenUtil
- *  com.gajonuco.pecasbr.security.TokenFilter
- *  jakarta.servlet.FilterChain
- *  jakarta.servlet.ServletException
- *  jakarta.servlet.ServletRequest
- *  jakarta.servlet.ServletResponse
- *  jakarta.servlet.http.HttpServletRequest
- *  jakarta.servlet.http.HttpServletResponse
- *  org.springframework.security.core.Authentication
- *  org.springframework.security.core.context.SecurityContextHolder
- *  org.springframework.web.filter.OncePerRequestFilter
- */
 package com.gajonuco.pecasbr.security;
 
 import com.gajonuco.pecasbr.security.JWTTokenUtil;

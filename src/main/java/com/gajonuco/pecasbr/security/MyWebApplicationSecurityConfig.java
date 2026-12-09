@@ -1,26 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.security.MyWebApplicationSecurityConfig
- *  com.gajonuco.pecasbr.security.TokenFilter
- *  io.swagger.v3.oas.models.Components
- *  io.swagger.v3.oas.models.OpenAPI
- *  io.swagger.v3.oas.models.security.SecurityScheme
- *  io.swagger.v3.oas.models.security.SecurityScheme$Type
- *  jakarta.servlet.Filter
- *  org.springframework.beans.factory.annotation.Value
- *  org.springframework.context.annotation.Bean
- *  org.springframework.context.annotation.Configuration
- *  org.springframework.http.HttpMethod
- *  org.springframework.security.config.annotation.web.builders.HttpSecurity
- *  org.springframework.security.config.annotation.web.configurers.AuthorizeHttpRequestsConfigurer$AuthorizedUrl
- *  org.springframework.security.web.SecurityFilterChain
- *  org.springframework.security.web.authentication.UsernamePasswordAuthenticationFilter
- *  org.springframework.web.cors.CorsConfiguration
- *  org.springframework.web.cors.CorsConfigurationSource
- *  org.springframework.web.cors.UrlBasedCorsConfigurationSource
- */
 package com.gajonuco.pecasbr.security;
 
 import com.gajonuco.pecasbr.security.TokenFilter;

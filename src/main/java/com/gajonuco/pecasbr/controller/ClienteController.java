@@ -1,21 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.controller.ClienteController
- *  com.gajonuco.pecasbr.dto.CompradorDTO
- *  com.gajonuco.pecasbr.model.Cliente
- *  com.gajonuco.pecasbr.service.IClienteService
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.http.ResponseEntity
- *  org.springframework.web.bind.annotation.CrossOrigin
- *  org.springframework.web.bind.annotation.GetMapping
- *  org.springframework.web.bind.annotation.PathVariable
- *  org.springframework.web.bind.annotation.PostMapping
- *  org.springframework.web.bind.annotation.PutMapping
- *  org.springframework.web.bind.annotation.RequestBody
- *  org.springframework.web.bind.annotation.RestController
- */
 package com.gajonuco.pecasbr.controller;
 
 import com.gajonuco.pecasbr.dto.CadastroClienteDTO;
