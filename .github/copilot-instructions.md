@@ -26,7 +26,7 @@ Backend (API REST) de um e-commerce de moda feminina: catálogo com variações 
 - Não engula exceções nem use `return null` para sinalizar erro: lance uma exceção específica (ver `exception/`) ou registre em log e responda com o status HTTP adequado.
 
 ## Dívida conhecida: não replique e não corrija fora do escopo da tarefa
-`@Autowired` em campo; `catch (Exception)` com `printStackTrace`; `return null` em erro (`PedidoServiceImpl`); regra de negócio em controller (`PedidoController`); `@CrossOrigin` aberto em alguns controllers; status de `Pedido` como constantes `int`; `logRequestsAndResponses(true)` em `GeminiConfig`; webhook legado `/webhook` sem validação (`IntegracaoController`); `ddl-auto=update` em `prod`; Lombok e MapStruct declarados no `pom.xml` sem uso; cabeçalho "Decompiled with CFR" em dezenas de arquivos (ignore-o e não o copie para arquivos novos).
+`@Autowired` em campo; `catch (Exception)` com `printStackTrace`; `return null` em erro (`PedidoServiceImpl`); regra de negócio em controller (`PedidoController`); `@CrossOrigin` aberto em alguns controllers; status de `Pedido` como constantes `int`; `logRequestsAndResponses(true)` em `GeminiConfig`; webhook legado `/webhook` sem validação (`IntegracaoController`); `ddl-auto=update` em `prod`; cabeçalho "Decompiled with CFR" em dezenas de arquivos (ignore-o e não o copie para arquivos novos).
 Se a tarefa tocar uma dessas áreas, melhore só o trecho alterado e avise no resumo. Refatoração ampla vira issue própria.
 
 ## Segurança
