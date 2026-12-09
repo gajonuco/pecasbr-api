@@ -1,35 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.controller.PecaController
- *  com.gajonuco.pecasbr.dto.FiltroRankingProdutosDTO
- *  com.gajonuco.pecasbr.dto.PathDTO
- *  com.gajonuco.pecasbr.dto.PecaImagemDTO
- *  com.gajonuco.pecasbr.dto.PecaImagemUrlDTO
- *  com.gajonuco.pecasbr.dto.ProdutoMaisPedidoDTO
- *  com.gajonuco.pecasbr.dto.ReordenarImagensDTO
- *  com.gajonuco.pecasbr.model.CategoriaPeca
- *  com.gajonuco.pecasbr.model.Peca
- *  com.gajonuco.pecasbr.service.ByteArrayMultipartFile
- *  com.gajonuco.pecasbr.service.IPecaService
- *  com.gajonuco.pecasbr.service.IUploadService
- *  com.gajonuco.pecasbr.service.PecaImagemService
- *  org.springframework.data.domain.Page
- *  org.springframework.http.ResponseEntity
- *  org.springframework.web.bind.annotation.CrossOrigin
- *  org.springframework.web.bind.annotation.DeleteMapping
- *  org.springframework.web.bind.annotation.GetMapping
- *  org.springframework.web.bind.annotation.PatchMapping
- *  org.springframework.web.bind.annotation.PathVariable
- *  org.springframework.web.bind.annotation.PostMapping
- *  org.springframework.web.bind.annotation.PutMapping
- *  org.springframework.web.bind.annotation.RequestBody
- *  org.springframework.web.bind.annotation.RequestParam
- *  org.springframework.web.bind.annotation.RestController
- *  org.springframework.web.client.RestTemplate
- *  org.springframework.web.multipart.MultipartFile
- */
 package com.gajonuco.pecasbr.controller;
 
 import com.gajonuco.pecasbr.dto.FiltroRankingProdutosDTO;

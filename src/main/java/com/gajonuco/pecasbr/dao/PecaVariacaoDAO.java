@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.PecaVariacaoDAO
- *  com.gajonuco.pecasbr.model.PecaVariacao
- *  org.springframework.data.jpa.repository.JpaRepository
- *  org.springframework.data.jpa.repository.Modifying
- *  org.springframework.data.jpa.repository.Query
- *  org.springframework.data.repository.query.Param
- */
 package com.gajonuco.pecasbr.dao;
 
 import com.gajonuco.pecasbr.model.PecaVariacao;

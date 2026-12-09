@@ -1,10 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dto.DTOConfirmation
- *  com.gajonuco.pecasbr.dto.Payment
- */
 package com.gajonuco.pecasbr.dto;
 
 import com.gajonuco.pecasbr.dto.Payment;

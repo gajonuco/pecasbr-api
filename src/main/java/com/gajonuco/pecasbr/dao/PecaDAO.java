@@ -1,17 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.PecaDAO
- *  com.gajonuco.pecasbr.dto.ProdutoMaisPedidoDTO
- *  com.gajonuco.pecasbr.model.CategoriaPeca
- *  com.gajonuco.pecasbr.model.Peca
- *  org.springframework.data.domain.Page
- *  org.springframework.data.domain.Pageable
- *  org.springframework.data.jpa.repository.JpaRepository
- *  org.springframework.data.jpa.repository.Query
- *  org.springframework.data.repository.query.Param
- */
 package com.gajonuco.pecasbr.dao;
 
 import com.gajonuco.pecasbr.dto.ProdutoMaisPedidoDTO;

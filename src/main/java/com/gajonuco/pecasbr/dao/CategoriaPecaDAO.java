@@ -1,11 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.CategoriaPecaDAO
- *  com.gajonuco.pecasbr.model.CategoriaPeca
- *  org.springframework.data.repository.CrudRepository
- */
 package com.gajonuco.pecasbr.dao;
 
 import com.gajonuco.pecasbr.model.CategoriaPeca;

@@ -1,23 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.integration.dto.DTOClienteListResponse
- *  com.gajonuco.pecasbr.integration.dto.DTOClienteRequest
- *  com.gajonuco.pecasbr.integration.dto.DTOClienteResponse
- *  com.gajonuco.pecasbr.integration.dto.DTOPixRequest
- *  com.gajonuco.pecasbr.integration.dto.DTOPixRequest$Callback
- *  com.gajonuco.pecasbr.integration.dto.DTOResponse
- *  com.gajonuco.pecasbr.integration.service.AsaasServiceImpl
- *  com.gajonuco.pecasbr.integration.service.IAsaasService
- *  com.gajonuco.pecasbr.model.Cliente
- *  org.springframework.beans.factory.annotation.Value
- *  org.springframework.http.MediaType
- *  org.springframework.http.ResponseEntity
- *  org.springframework.stereotype.Service
- *  org.springframework.web.client.RestClient
- *  org.springframework.web.client.RestClient$RequestBodySpec
- */
 package com.gajonuco.pecasbr.integration.service;
 
 import com.gajonuco.pecasbr.integration.dto.DTOClienteListResponse;

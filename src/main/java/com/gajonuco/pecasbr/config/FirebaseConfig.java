@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.config.FirebaseConfig
- *  com.google.auth.oauth2.GoogleCredentials
- *  com.google.firebase.FirebaseApp
- *  com.google.firebase.FirebaseOptions
- *  javax.annotation.PostConstruct
- *  org.springframework.context.annotation.Configuration
- *  org.springframework.core.io.ClassPathResource
- */
 package com.gajonuco.pecasbr.config;
 
 import com.google.auth.oauth2.GoogleCredentials;

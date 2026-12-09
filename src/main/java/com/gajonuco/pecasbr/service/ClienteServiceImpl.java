@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.ClienteDAO
- *  com.gajonuco.pecasbr.dto.CompradorDTO
- *  com.gajonuco.pecasbr.model.Cliente
- *  com.gajonuco.pecasbr.service.ClienteServiceImpl
- *  com.gajonuco.pecasbr.service.IClienteService
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.stereotype.Component
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dao.ClienteDAO;

@@ -1,15 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.PedidoDAO
- *  com.gajonuco.pecasbr.dto.VendasPorDataDTO
- *  com.gajonuco.pecasbr.model.Cliente
- *  com.gajonuco.pecasbr.model.Pedido
- *  org.springframework.data.jpa.repository.Query
- *  org.springframework.data.repository.CrudRepository
- *  org.springframework.data.repository.query.Param
- */
 package com.gajonuco.pecasbr.dao;
 
 import com.gajonuco.pecasbr.dto.VendasPorDataDTO;

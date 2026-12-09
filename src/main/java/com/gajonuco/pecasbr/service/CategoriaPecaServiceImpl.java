@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.CategoriaPecaDAO
- *  com.gajonuco.pecasbr.model.CategoriaPeca
- *  com.gajonuco.pecasbr.service.CategoriaPecaServiceImpl
- *  com.gajonuco.pecasbr.service.ICategoriaPecaService
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.stereotype.Component
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dao.CategoriaPecaDAO;

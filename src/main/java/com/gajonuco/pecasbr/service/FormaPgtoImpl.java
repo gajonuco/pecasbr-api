@@ -1,14 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.dao.FormaPgtoDAO
- *  com.gajonuco.pecasbr.model.FormaPagamento
- *  com.gajonuco.pecasbr.service.FormaPgtoImpl
- *  com.gajonuco.pecasbr.service.IFormaPgtoService
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.stereotype.Component
- */
 package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dao.FormaPgtoDAO;

@@ -372,7 +372,6 @@ Scripts de migração de banco relevantes (executados manualmente em produção,
 - Nomes como `Peca` e `CategoriaPeca` ainda carregam o histórico do projeto (nome anterior do pacote, `pecasbr`), mas o domínio atual é moda feminina.
 - `POST /agente/mensagem` é público e não tem controle de taxa ou de custo próprio (apenas trata o `RateLimitException` do provedor). Além disso, `GeminiConfig` mantém `logRequestsAndResponses(true)`, embora o comentário ao lado diga para nunca logar prompts/respostas com dados do cliente.
 - Seis controllers declaram `@CrossOrigin` com origem `*`, o que diverge da política de CORS restrita descrita acima.
-- 68 arquivos `.java` começam com o cabeçalho "Decompiled with CFR", resquício de descompilação; é ruído para leitura e para ferramentas de IA.
 
 ## Próximos passos sugeridos
 

@@ -1,20 +1,3 @@
-/*
- * Decompiled with CFR 0.152.
- * 
- * Could not load the following classes:
- *  com.gajonuco.pecasbr.controller.FinanceiroController
- *  com.gajonuco.pecasbr.dto.ItemFinanceiroDTO
- *  com.gajonuco.pecasbr.dto.RegistroFinanceiroDTO
- *  com.gajonuco.pecasbr.model.RegistroFinanceiro
- *  com.gajonuco.pecasbr.service.IFluxoFinanceiroService
- *  org.springframework.beans.factory.annotation.Autowired
- *  org.springframework.http.ResponseEntity
- *  org.springframework.web.bind.annotation.GetMapping
- *  org.springframework.web.bind.annotation.PostMapping
- *  org.springframework.web.bind.annotation.PutMapping
- *  org.springframework.web.bind.annotation.RequestBody
- *  org.springframework.web.bind.annotation.RestController
- */
 package com.gajonuco.pecasbr.controller;
 
 import com.gajonuco.pecasbr.dto.ItemFinanceiroDTO;
