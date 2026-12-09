@@ -53,8 +53,6 @@ A aplicação segue um padrão clássico em camadas:
 - Firebase Admin SDK (Cloud Messaging)
 - LangChain4j 1.22 + Google Gemini (agente de atendimento; modelo padrão `gemini-3.1-flash-lite`, configurável por `GEMINI_MODEL_NAME`)
 - JWT (`jjwt`, com `java-jwt` também na dependência)
-- MapStruct (declarado no `pom.xml`, mas ainda não usado no código)
-- Lombok (declarado no `pom.xml`, mas ainda não usado no código)
 - Springdoc OpenAPI
 - `spring-dotenv` (carrega variáveis de um arquivo `.env` local)
 - MySQL (driver padrão) / PostgreSQL (disponível no classpath)
@@ -372,7 +370,6 @@ Scripts de migração de banco relevantes (executados manualmente em produção,
 - Captura genérica de `Exception` em vários controllers (`ClienteController`, `FreteController`, `FormaPagamentoController` etc.) com `ex.printStackTrace()`/`System.out.println`, em vez de tratamento consistente de erros (ex.: `@ControllerAdvice`).
 - Uso de inteiros para status de `Pedido` (em vez de enum) e setters com `System.out.println` de debug remanescentes (ex.: `Peca#setEstoqueCritico`).
 - Nomes como `Peca` e `CategoriaPeca` ainda carregam o histórico do projeto (nome anterior do pacote, `pecasbr`), mas o domínio atual é moda feminina.
-- Lombok e MapStruct estão no `pom.xml` (com annotation processors configurados), mas nenhum arquivo do código os utiliza; vale remover ou passar a usar.
 - `POST /agente/mensagem` é público e não tem controle de taxa ou de custo próprio (apenas trata o `RateLimitException` do provedor). Além disso, `GeminiConfig` mantém `logRequestsAndResponses(true)`, embora o comentário ao lado diga para nunca logar prompts/respostas com dados do cliente.
 - Seis controllers declaram `@CrossOrigin` com origem `*`, o que diverge da política de CORS restrita descrita acima.
 - 68 arquivos `.java` começam com o cabeçalho "Decompiled with CFR", resquício de descompilação; é ruído para leitura e para ferramentas de IA.
