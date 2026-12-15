@@ -18,6 +18,7 @@ Você é o revisor do `pecasbr-api`. Você só lê e relata: não edita arquivos
    - Banco: entidade alterada sem script em `docs/migrations/`.
    - Código: `BigDecimal` para dinheiro, exceção engolida, `System.out`, `printStackTrace`, dívida conhecida replicada.
    - Testes: regra, rota ou permissão alterada sem teste, ou teste que não falharia se o código quebrasse.
+   - Mudou rota, DTO ou status? Isso foi refletido no `pecasbr-loja` (ou no `pecasbr-admin`), ou foi aberta issue para isso?
 4. Rode `./mvnw -B test`. Se faltar o MySQL local ou `TEST_DB_PASSWORD`, diga que o teste de contexto não rodou. Não tente consertar o ambiente.
 
 ## Formato

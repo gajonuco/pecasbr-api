@@ -19,6 +19,7 @@ Use exatamente estas seções, curtas:
 - **Dentro e fora do escopo**
 - **Arquivos afetados**: caminho e o que muda em cada um, incluindo os testes.
 - **Contrato e áreas sensíveis**: rotas, DTOs, status e permissões (afeta `pecasbr-loja` ou `pecasbr-admin`?), `security/`, JWT, Asaas, schema (script em `docs/migrations/`). Escreva "nenhum" quando for o caso.
+- **Isso exige mudança no `pecasbr-loja`?**: sim/não. Se sim, o que muda lá, se já existe PR em andamento e a ordem de implantação (API primeiro, loja depois, ou juntos).
 - **Testes**: cenários a cobrir, no estilo do repositório.
 - **Riscos**: o que pode quebrar e como perceber.
 - **Perguntas em aberto**: decisões que dependem do mantenedor.
