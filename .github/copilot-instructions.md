@@ -48,6 +48,13 @@ Se a tarefa tocar uma dessas áreas, melhore só o trecho alterado e avise no re
 ## Agente de IA (Gemini + LangChain4j)
 `AgenteController` (`POST /agente/mensagem`, público) → `AgenteService` → `GeminiAssistant` (prompt de sistema em `@SystemMessage`) + `CatalogoTools`. No desenho atual o agente só lê o catálogo e sugere ações; quem as executa é o frontend. Mantenha isso. Mudar o prompt ou as tools altera o comportamento em produção: descreva a mudança e ajuste `CatalogoToolsTest` e `AgenteControllerTest`.
 
+## Mudanças que envolvem API e loja
+- Repositórios: `gajonuco/pecasbr-api` (dono do contrato) e `gajonuco/pecasbr-loja`.
+- A issue principal fica neste repositório. Se a tarefa também exigir mudança na loja, diga isso no plano e na própria issue.
+- Contrato: rotas, DTOs, enums, erros e permissões. Mudar qualquer um deles pode quebrar a loja (e o `pecasbr-admin`) — confira o código consumidor quando estiver acessível (geralmente clonado ao lado deste repositório); se não conseguir ler, pergunte. Nunca presuma o que o outro lado espera.
+- Edite apenas este repositório. O que precisar mudar na loja vira pendência na issue já existente ou uma nova issue ligada a ela (mostre o texto antes de publicar).
+- Diga no plano e no PR a ordem de implantação (API primeiro, loja depois, ou os dois juntos) e se a mudança quebra a loja na versão atual antes dela ser atualizada.
+
 ## Fluxo de trabalho
 - Antes de implementar algo não trivial, apresente um plano curto (arquivos afetados, riscos, testes) e espere aprovação. Em dúvida sobre o requisito, pergunte.
 - Faça mudanças pequenas e focadas. Não reformate nem renomeie arquivos fora do escopo, não atualize dependências e não edite `pom.xml` nem `ci.yml` sem pedido.
@@ -55,6 +62,7 @@ Se a tarefa tocar uma dessas áreas, melhore só o trecho alterado e avise no re
 - Branch a partir da `main`: `feature/<nº-da-issue>-<slug>`, ou `epic/<slug>` para um grupo de issues. Nunca commite na `main`.
 - Commits em Conventional Commits, em português, citando a issue: `refactor: centraliza criação de Pedido com static factory (refs #28)`. Tipos em uso: `feat`, `fix`, `refactor`, `test`, `docs`, `chore`, `ci`.
 - PR para a `main`, ligado à issue, com CI verde. O merge é do mantenedor.
+- Se a issue também exigir PR na loja, use `Closes #<nº>` só no PR que completa a issue (normalmente o último dos dois); o(s) PR(s) anterior(es) usam `Refs #<nº>` e citam o PR irmão com a referência completa `gajonuco/pecasbr-loja#<nº-do-PR>`, para rastreabilidade entre os repositórios.
 - Só execute `git commit` e `git push`, ou crie e edite issues e PRs, quando eu pedir, e mostre antes o que será feito.
 
 ## Definição de pronto
