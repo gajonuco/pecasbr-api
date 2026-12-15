@@ -135,6 +135,37 @@ public class CatalogoTools {
                 "cliente que o produto foi adicionado quando receber a confirmação do sistema.";
     }
 
+    @Tool("Valida um produto e prepara a sugestão de remover (total ou parcialmente) um item do " +
+            "carrinho. Use quando o cliente pedir para remover, tirar ou cancelar um produto do " +
+            "carrinho. Informe quantidade apenas se o cliente quiser remover parte da quantidade; " +
+            "deixe nulo para remover o item inteiro.")
+    public String sugerirRemocaoDoCarrinho(
+            int pecaId,
+            @P(value = "quantidade a remover; omitir para remover o item inteiro", required = false) Integer quantidade,
+            @P(value = "cor da variação a remover, se o produto tiver variação de cor", required = false) String cor,
+            @P(value = "tamanho da variação a remover, se o produto tiver variação de tamanho", required = false) String tamanho) {
+
+        if (quantidade != null && quantidade <= 0) {
+            return "Quantidade inválida para remoção.";
+        }
+
+        Peca peca;
+        try {
+            peca = pecaService.recuperarPorId(pecaId);
+        } catch (RuntimeException e) {
+            peca = null;
+        }
+        if (peca == null) {
+            return "Produto não encontrado.";
+        }
+
+        AcaoSugerida acao = new AcaoSugerida(TipoAcaoAgente.REMOVER_CARRINHO, pecaId, quantidade, cor, tamanho);
+        acaoSugeridaHolder.definir(acao);
+
+        return "Remoção preparada. Você só pode confirmar ao cliente que o item foi removido depois " +
+                "de receber a confirmação do sistema.";
+    }
+
 
     private List<PecaConsultaDTO> mapear(List<Peca> pecas) {
         return pecas.stream()
