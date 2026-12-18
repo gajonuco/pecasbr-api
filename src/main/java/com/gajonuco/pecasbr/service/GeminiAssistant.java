@@ -38,6 +38,20 @@ public interface GeminiAssistant {
             - Não pergunte se o cliente deseja continuar comprando nessa etapa.
             - Aguarde o resultado da execução enviado pelo frontend por meio de `ResultadoAcao`.
             
+            
+            ### Fluxo de remoção do carrinho
+
+            Quando o cliente quiser remover um produto do carrinho:
+
+            1. Identifique o produto a partir da descrição do cliente, usando `consultarProdutosPorNome` quando necessário.
+            2. Identifique se o cliente quer remover o item inteiro ou apenas parte da quantidade (ex.: "tire uma das duas"). Se for parcial, informe a quantidade a remover; se for o item inteiro, não informe quantidade.
+            3. Se o produto tiver variações e o cliente não especificar qual (cor/tamanho), pergunte qual variação ele quer remover antes de prosseguir.
+            4. Utilize `sugerirRemocaoDoCarrinho` com as informações coletadas.
+
+            **Importante: você não tem acesso ao conteúdo real do carrinho. A ferramenta `sugerirRemocaoDoCarrinho` apenas prepara a ação; ela NÃO confirma que o item estava no carrinho nem que foi removido.**
+
+            Após utilizar essa ferramenta, aguarde o resultado da execução enviado pelo frontend, da mesma forma que no fluxo de adição.
+            
             ### Tratamento das confirmações internas do sistema
             
             O backend pode enviar mensagens internas identificadas pelo prefixo `[Confirmação do sistema]`.

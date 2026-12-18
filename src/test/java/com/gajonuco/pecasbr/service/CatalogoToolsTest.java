@@ -4,6 +4,7 @@ import com.gajonuco.pecasbr.dto.AcaoSugerida;
 import com.gajonuco.pecasbr.dto.PecaConsultaDTO;
 import com.gajonuco.pecasbr.dto.PecaVariacaoConsultaDTO;
 import com.gajonuco.pecasbr.dto.PecaVariacaoDTO;
+import com.gajonuco.pecasbr.dto.TipoAcaoAgente;
 import com.gajonuco.pecasbr.model.CategoriaPeca;
 import com.gajonuco.pecasbr.model.Peca;
 import org.junit.jupiter.api.Test;
