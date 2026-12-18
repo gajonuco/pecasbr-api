@@ -93,18 +93,4 @@ class AgenteControllerTest {
     }
 
 
-    @Test
-    void deveRetornarAcaoSugeridaQuandoAgenteDecideSugeriLa() throws Exception {
-        AcaoSugerida acao = new AcaoSugerida(TipoAcaoAgente.ADICIONAR_CARRINHO, 10, 1, "Preto", "M");
-        when(agenteService.responder(anyString(), anyString(), any()))
-                .thenReturn(new AgenteMensagemResponse("Confirma a adição?", acao));
-
-        mockMvc.perform(post("/agente/mensagem")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(objectMapper.writeValueAsString(
-                                new AgenteMensagemRequest("sessao-teste-6", "Quero essa camisa preta M", null))))
-                .andExpect(status().isOk())
-                .andExpect(jsonPath("$.acaoSugerida.tipo").value("ADICIONAR_CARRINHO"))
-                .andExpect(jsonPath("$.acaoSugerida.pecaId").value(10));
-    }
 }

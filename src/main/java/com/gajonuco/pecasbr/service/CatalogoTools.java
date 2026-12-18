@@ -167,6 +167,7 @@ public class CatalogoTools {
     }
 
 
+
     private List<PecaConsultaDTO> mapear(List<Peca> pecas) {
         return pecas.stream()
                 .limit(LIMITE_RESULTADOS)
