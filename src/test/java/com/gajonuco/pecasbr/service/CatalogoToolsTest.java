@@ -161,6 +161,52 @@ class CatalogoToolsTest {
         assertThat(catalogoTools.consultarProdutoPorId(999)).isNull();
     }
 
+    @Test
+    void devePrepararAcaoDeRemocaoQuandoProdutoExiste() {
+        Peca peca = new Peca();
+        when(pecaService.recuperarPorId(1)).thenReturn(peca);
+
+        String resultado = catalogoTools.sugerirRemocaoDoCarrinho(1, null, "Preto", "M");
+
+        assertThat(resultado).contains("preparada");
+        AcaoSugerida acao = acaoSugeridaHolder.consumir();
+        assertThat(acao).isNotNull();
+        assertThat(acao.tipo()).isEqualTo(TipoAcaoAgente.REMOVER_CARRINHO);
+        assertThat(acao.quantidade()).isNull();
+    }
+
+    @Test
+    void deveRecusarRemocaoQuandoProdutoNaoEncontrado() {
+        when(pecaService.recuperarPorId(999)).thenReturn(null);
+
+        String resultado = catalogoTools.sugerirRemocaoDoCarrinho(999, null, null, null);
+
+        assertThat(resultado).contains("não encontrado");
+        assertThat(acaoSugeridaHolder.consumir()).isNull();
+    }
+
+    @Test
+    void deveRecusarQuantidadeInvalidaNaRemocao() {
+        Peca peca = new Peca();
+        when(pecaService.recuperarPorId(1)).thenReturn(peca);
+
+        String resultado = catalogoTools.sugerirRemocaoDoCarrinho(1, 0, null, null);
+
+        assertThat(resultado).contains("inválida");
+        assertThat(acaoSugeridaHolder.consumir()).isNull();
+    }
+
+    @Test
+    void devePrepararRemocaoParcialComQuantidade() {
+        Peca peca = new Peca();
+        when(pecaService.recuperarPorId(1)).thenReturn(peca);
+
+        catalogoTools.sugerirRemocaoDoCarrinho(1, 1, null, null);
+
+        AcaoSugerida acao = acaoSugeridaHolder.consumir();
+        assertThat(acao.quantidade()).isEqualTo(1);
+    }
+
     private Peca umaPeca() {
         Peca peca = new Peca();
         peca.setId(1);
