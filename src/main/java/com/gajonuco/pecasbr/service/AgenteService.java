@@ -29,12 +29,16 @@ public class AgenteService {
                 ? montarTextoDeConfirmacao(resultadoAcao)
                 : mensagem;
 
-        String resposta = geminiAssistant.chat(
-                sessionId,
-                textoParaOAgente
-        );
+        String resposta;
+        AcaoSugerida acao;
 
-        AcaoSugerida acao = acaoSugeridaHolder.consumir();
+        // Consomê no finally: se o modelo falhar depois de uma ferramenta registrar
+        // a ação, ela não pode ficar no ThreadLocal para a próxima requisição.
+        try {
+            resposta = geminiAssistant.chat(sessionId, textoParaOAgente);
+        } finally {
+            acao = acaoSugeridaHolder.consumir();
+        }
 
         if (acao != null) {
             return new AgenteMensagemResponse(null, acao);
