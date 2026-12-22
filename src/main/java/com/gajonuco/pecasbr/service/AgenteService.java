@@ -48,23 +48,15 @@ public class AgenteService {
     }
 
     private String montarTextoDeConfirmacao(ResultadoAcao resultadoAcao) {
-        return resultadoAcao.sucesso()
-                ? """
-                O frontend confirmou que a operação foi executada
-                com sucesso.
-                
-                Detalhes: %s.
-                
-                Informe o resultado ao cliente de maneira natural.
-                """.formatted(resultadoAcao.detalhe())
-                : """
-                O frontend informou que a operação não foi executada
-                com sucesso.
-                
-                Motivo: %s.
-                
-                Explique ao cliente que não foi possível concluir
-                a operação.
-                """.formatted(resultadoAcao.detalhe());
+        // O prefixo e os campos são os que o prompt do GeminiAssistant ensina a ler.
+        return """
+                [Confirmação do sistema]
+                Operação: %s
+                Sucesso: %s
+                Detalhe: %s
+                """.formatted(
+                resultadoAcao.tipo(),
+                resultadoAcao.sucesso(),
+                resultadoAcao.detalhe());
     }
 }
