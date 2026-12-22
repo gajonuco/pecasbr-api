@@ -3,6 +3,7 @@ package com.gajonuco.pecasbr.service;
 
 import com.gajonuco.pecasbr.dto.AcaoSugerida;
 import com.gajonuco.pecasbr.dto.AgenteMensagemResponse;
+import com.gajonuco.pecasbr.dto.ResultadoAcao;
 import com.gajonuco.pecasbr.dto.TipoAcaoAgente;
 import org.junit.jupiter.api.Test;
 
@@ -47,5 +48,39 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
         assertThat(resposta.acaoSugerida()).isNull();
         assertThat(resposta.resposta()).isEqualTo("Olá!");
+    }
+
+    @Test
+    void naoDeveConfirmarRemocaoSemResultadoAcao() {
+        AcaoSugerida remocao =
+                new AcaoSugerida(TipoAcaoAgente.REMOVER_CARRINHO, 1, null, "Preta", "G");
+        AgenteService agenteService = new AgenteService((sessionId, mensagem) -> {
+            acaoSugeridaHolder.definir(remocao);
+            return "Pronto, removi o item!";
+        }, acaoSugeridaHolder);
+
+        AgenteMensagemResponse resposta =
+                agenteService.responder("sessao-a", "tire a calça", null);
+
+        assertThat(resposta.resposta()).isNull();
+        assertThat(resposta.acaoSugerida()).isEqualTo(remocao);
+    }
+
+    @Test
+    void deveEnviarFalhaDaRemocaoAoAgenteNoFormatoDoPrompt() {
+        StringBuilder recebido = new StringBuilder();
+        AgenteService agenteService = new AgenteService((sessionId, mensagem) -> {
+            recebido.append(mensagem);
+            return "Esse item não está no seu carrinho.";
+        }, acaoSugeridaHolder);
+
+        agenteService.responder("sessao-a", null, new ResultadoAcao(
+                TipoAcaoAgente.REMOVER_CARRINHO, false, "Esse produto não está no carrinho"));
+
+        assertThat(recebido.toString()).contains(
+                "[Confirmação do sistema]",
+                "Operação: REMOVER_CARRINHO",
+                "Sucesso: false",
+                "Detalhe: Esse produto não está no carrinho");
     }
 }
