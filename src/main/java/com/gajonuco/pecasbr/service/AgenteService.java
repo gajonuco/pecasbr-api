@@ -6,6 +6,9 @@ import com.gajonuco.pecasbr.dto.AgenteMensagemResponse;
 import com.gajonuco.pecasbr.dto.ResultadoAcao;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
+import java.util.stream.Collectors;
+
 @Service
 public class AgenteService {
 
@@ -23,40 +26,38 @@ public class AgenteService {
     public AgenteMensagemResponse responder(
             String sessionId,
             String mensagem,
-            ResultadoAcao resultadoAcao
+            List<ResultadoAcao> resultados
     ) {
-        String textoParaOAgente = resultadoAcao != null
-                ? montarTextoDeConfirmacao(resultadoAcao)
+        String textoParaOAgente = resultados != null && !resultados.isEmpty()
+                ? montarTextoDeConfirmacao(resultados)
                 : mensagem;
 
         String resposta;
-        AcaoSugerida acao;
+        List<AcaoSugerida> acoes;
 
-        // Consomê no finally: se o modelo falhar depois de uma ferramenta registrar
+        // Consome no finally: se o modelo falhar depois de uma ferramenta registrar
         // a ação, ela não pode ficar no ThreadLocal para a próxima requisição.
         try {
             resposta = geminiAssistant.chat(sessionId, textoParaOAgente);
         } finally {
-            acao = acaoSugeridaHolder.consumir();
+            acoes = acaoSugeridaHolder.consumir();
         }
 
-        if (acao != null) {
-            return new AgenteMensagemResponse(null, acao);
+        if (!acoes.isEmpty()) {
+            return new AgenteMensagemResponse(null, acoes.get(0), acoes);
         }
 
         return new AgenteMensagemResponse(resposta, null);
     }
 
-    private String montarTextoDeConfirmacao(ResultadoAcao resultadoAcao) {
+    private String montarTextoDeConfirmacao(List<ResultadoAcao> resultados) {
         // O prefixo e os campos são os que o prompt do GeminiAssistant ensina a ler.
-        return """
-                [Confirmação do sistema]
-                Operação: %s
-                Sucesso: %s
-                Detalhe: %s
-                """.formatted(
-                resultadoAcao.tipo(),
-                resultadoAcao.sucesso(),
-                resultadoAcao.detalhe());
+        return "[Confirmação do sistema]\n" + resultados.stream()
+                .map(resultado -> """
+                        Operação: %s
+                        Sucesso: %s
+                        Detalhe: %s
+                        """.formatted(resultado.tipo(), resultado.sucesso(), resultado.detalhe()))
+                .collect(Collectors.joining("\n"));
     }
 }

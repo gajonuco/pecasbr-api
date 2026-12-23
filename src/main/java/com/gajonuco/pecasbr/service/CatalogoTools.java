@@ -169,6 +169,17 @@ public class CatalogoTools {
 
 
 
+    @Tool("Prepara a remoção de TODOS os itens do carrinho. Use quando o cliente pedir para " +
+            "esvaziar o carrinho ou remover tudo. A loja mostra os itens ao cliente e pede a " +
+            "confirmação antes de remover; não pergunte quais são os itens.")
+    public String sugerirEsvaziarCarrinho() {
+        acaoSugeridaHolder.definir(
+                new AcaoSugerida(TipoAcaoAgente.ESVAZIAR_CARRINHO, null, null, null, null));
+
+        return "A loja vai listar os itens e pedir a confirmação do cliente. Você só pode dizer que " +
+                "o carrinho foi esvaziado depois de receber a confirmação do sistema.";
+    }
+
     private List<PecaConsultaDTO> mapear(List<Peca> pecas) {
         return pecas.stream()
                 .limit(LIMITE_RESULTADOS)

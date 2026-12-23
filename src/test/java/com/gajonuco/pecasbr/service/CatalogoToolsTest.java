@@ -35,7 +35,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirAdicaoAoCarrinho(999, 1, null, null);
 
         assertThat(resultado).contains("não encontrado");
-        assertThat(acaoSugeridaHolder.consumir()).isNull();
+        assertThat(acaoSugeridaHolder.consumir()).isEmpty();
     }
 
     @Test
@@ -48,7 +48,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirAdicaoAoCarrinho(1, 1, null, null);
 
         assertThat(resultado).contains("cor");
-        assertThat(acaoSugeridaHolder.consumir()).isNull();
+        assertThat(acaoSugeridaHolder.consumir()).isEmpty();
     }
 
     @Test
@@ -63,7 +63,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirAdicaoAoCarrinho(1, 1, "Roxo", "GG");
 
         assertThat(resultado).contains("não existe");
-        assertThat(acaoSugeridaHolder.consumir()).isNull();
+        assertThat(acaoSugeridaHolder.consumir()).isEmpty();
     }
 
     @Test
@@ -80,7 +80,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirAdicaoAoCarrinho(1, 1, "Preto", "M");
 
         assertThat(resultado).contains("estoque");
-        assertThat(acaoSugeridaHolder.consumir()).isNull();
+        assertThat(acaoSugeridaHolder.consumir()).isEmpty();
     }
 
     @Test
@@ -97,7 +97,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirAdicaoAoCarrinho(1, 1, "Preto", "M");
 
         assertThat(resultado).contains("validado");
-        AcaoSugerida acao = acaoSugeridaHolder.consumir();
+        AcaoSugerida acao = acaoSugeridaHolder.consumir().get(0);
         assertThat(acao).isNotNull();
         assertThat(acao.pecaId()).isEqualTo(1);
         assertThat(acao.cor()).isEqualTo("Preto");
@@ -169,7 +169,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirRemocaoDoCarrinho(1, null, "Preto", "M");
 
         assertThat(resultado).contains("preparada");
-        AcaoSugerida acao = acaoSugeridaHolder.consumir();
+        AcaoSugerida acao = acaoSugeridaHolder.consumir().get(0);
         assertThat(acao).isNotNull();
         assertThat(acao.tipo()).isEqualTo(TipoAcaoAgente.REMOVER_CARRINHO);
         assertThat(acao.quantidade()).isNull();
@@ -182,7 +182,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirRemocaoDoCarrinho(999, null, null, null);
 
         assertThat(resultado).contains("não encontrado");
-        assertThat(acaoSugeridaHolder.consumir()).isNull();
+        assertThat(acaoSugeridaHolder.consumir()).isEmpty();
     }
 
     @Test
@@ -193,7 +193,7 @@ class CatalogoToolsTest {
         String resultado = catalogoTools.sugerirRemocaoDoCarrinho(1, 0, null, null);
 
         assertThat(resultado).contains("inválida");
-        assertThat(acaoSugeridaHolder.consumir()).isNull();
+        assertThat(acaoSugeridaHolder.consumir()).isEmpty();
     }
 
     @Test
@@ -203,8 +203,30 @@ class CatalogoToolsTest {
 
         catalogoTools.sugerirRemocaoDoCarrinho(1, 1, null, null);
 
-        AcaoSugerida acao = acaoSugeridaHolder.consumir();
+        AcaoSugerida acao = acaoSugeridaHolder.consumir().get(0);
         assertThat(acao.quantidade()).isEqualTo(1);
+    }
+
+    @Test
+    void deveManterTodasAsAcoesDaMesmaRequisicao() {
+        when(pecaService.recuperarPorId(1)).thenReturn(new Peca());
+
+        catalogoTools.sugerirRemocaoDoCarrinho(1, null, "Preto", "G");
+        catalogoTools.sugerirRemocaoDoCarrinho(1, null, "Preto", "GG");
+        catalogoTools.sugerirRemocaoDoCarrinho(1, null, "Preto", "GG");
+
+        assertThat(acaoSugeridaHolder.consumir())
+                .extracting(AcaoSugerida::tamanho)
+                .containsExactly("G", "GG");
+    }
+
+    @Test
+    void devePrepararEsvaziamentoDoCarrinho() {
+        catalogoTools.sugerirEsvaziarCarrinho();
+
+        assertThat(acaoSugeridaHolder.consumir())
+                .extracting(AcaoSugerida::tipo)
+                .containsExactly(TipoAcaoAgente.ESVAZIAR_CARRINHO);
     }
 
     private Peca umaPeca() {

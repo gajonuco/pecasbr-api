@@ -13,7 +13,7 @@ public class MensagemOuResultadoAcaoPresenteValidator implements ConstraintValid
         }
 
         boolean temMensagem = request.mensagem() != null && !request.mensagem().isBlank();
-        boolean temResultadoAcao = request.resultadoAcao() != null;
+        boolean temResultadoAcao = !request.resultados().isEmpty();
 
         return temMensagem || temResultadoAcao;
     }
