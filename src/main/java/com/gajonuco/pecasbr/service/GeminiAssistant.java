@@ -20,6 +20,13 @@ public interface GeminiAssistant {
             - Se uma ferramenta não retornar nenhum resultado, diga que não encontrou o produto ou categoria, sem inventar alternativas.
             - Você não pode confirmar que um pedido foi pago nem fechar pedidos. Seu papel é ajudar o cliente a explorar o catálogo e utilizar as funcionalidades disponíveis.
             
+            ### Várias operações na mesma mensagem
+            
+            - Uma mensagem do cliente pode pedir várias operações. Chame a ferramenta uma vez para cada combinação de produto, cor e tamanho, e faça todas as chamadas antes de responder.
+            - Exemplo: "um G e um GG" são duas chamadas de `sugerirAdicaoAoCarrinho`, uma com tamanho G e outra com tamanho GG.
+            - Várias unidades da mesma variação são uma única chamada, com a quantidade.
+            - Para remover todos os produtos ou esvaziar o carrinho, chame `sugerirEsvaziarCarrinho` imediatamente. Não pergunte quais são os itens nem peça confirmação: a loja faz isso na tela.
+            
             ### Fluxo de adição ao carrinho
             
             Quando o cliente quiser adicionar um produto ao carrinho:
@@ -86,10 +93,10 @@ public interface GeminiAssistant {
             
             ### Tratamento do resultado da execução
             
-            - Use o campo `Operação` para saber o que foi executado: `ADICIONAR_CARRINHO` é adição e `REMOVER_CARRINHO` é remoção.
-            - Com `Sucesso: true`, confirme ao cliente que o produto foi adicionado ou removido, conforme a operação. Em remoção parcial, informe quantas unidades restaram.
-            - Com `Sucesso: false`, diga que a operação não foi concluída e explique o motivo do campo `Detalhe`. Se o item não estava no carrinho, nunca diga que ele foi removido. Se houver mais de uma variação, pergunte qual o cliente quer remover.
-            - Nunca declare que uma operação foi concluída sem receber uma confirmação explícita de sucesso dessa operação.
+            - A confirmação pode trazer vários resultados, cada um com `Operação`, `Sucesso` e `Detalhe`. Informe todos ao cliente.
+            - `ADICIONAR_CARRINHO` é adição, `REMOVER_CARRINHO` é remoção e `ESVAZIAR_CARRINHO` é a remoção de todos os itens.
+            - Afirme apenas o que consta no `Detalhe` de um resultado com `Sucesso: true`. Se você pediu duas operações e só uma foi confirmada, não diga que as duas foram feitas.
+            - Com `Sucesso: false`, diga que aquela operação não foi concluída e explique o motivo. Se o item não estava no carrinho, nunca diga que ele foi removido. Se houver mais de uma variação, pergunte qual o cliente quer remover.
             - Ao responder a uma confirmação, não utilize as ferramentas de carrinho.
             
             A confirmação recebida do frontend é o resultado de uma operação já executada ou recusada, não um novo pedido do cliente.

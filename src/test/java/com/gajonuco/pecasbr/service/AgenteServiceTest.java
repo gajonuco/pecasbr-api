@@ -7,6 +7,8 @@ import com.gajonuco.pecasbr.dto.ResultadoAcao;
 import com.gajonuco.pecasbr.dto.TipoAcaoAgente;
 import org.junit.jupiter.api.Test;
 
+import java.util.List;
+
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
@@ -74,13 +76,33 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
             return "Esse item não está no seu carrinho.";
         }, acaoSugeridaHolder);
 
-        agenteService.responder("sessao-a", null, new ResultadoAcao(
-                TipoAcaoAgente.REMOVER_CARRINHO, false, "Esse produto não está no carrinho"));
+        agenteService.responder("sessao-a", null, List.of(
+                new ResultadoAcao(TipoAcaoAgente.ADICIONAR_CARRINHO, true, "Calça G adicionada"),
+                new ResultadoAcao(TipoAcaoAgente.REMOVER_CARRINHO, false,
+                        "Esse produto não está no carrinho")));
 
         assertThat(recebido.toString()).contains(
                 "[Confirmação do sistema]",
+                "Detalhe: Calça G adicionada",
                 "Operação: REMOVER_CARRINHO",
                 "Sucesso: false",
                 "Detalhe: Esse produto não está no carrinho");
+    }
+
+    @Test
+    void deveDevolverTodasAsAcoesNaOrdem() {
+        AcaoSugerida tamanhoGg =
+                new AcaoSugerida(TipoAcaoAgente.ADICIONAR_CARRINHO, 1, 1, "Preta", "GG");
+        AgenteService agenteService = new AgenteService((sessionId, mensagem) -> {
+            acaoSugeridaHolder.definir(acao);
+            acaoSugeridaHolder.definir(tamanhoGg);
+            return "Vou adicionar.";
+        }, acaoSugeridaHolder);
+
+        AgenteMensagemResponse resposta =
+                agenteService.responder("sessao-a", "um G e um GG", null);
+
+        assertThat(resposta.acoesSugeridas()).containsExactly(acao, tamanhoGg);
+        assertThat(resposta.acaoSugerida()).isEqualTo(acao);
     }
 }

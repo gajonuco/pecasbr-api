@@ -27,7 +27,7 @@ public class AgenteController {
     public ResponseEntity<?> conversar(@Valid @RequestBody AgenteMensagemRequest request) {
         try {
             AgenteMensagemResponse resposta = agenteService.responder(
-                    request.sessionId(), request.mensagem(), request.resultadoAcao());
+                    request.sessionId(), request.mensagem(), request.resultados());
             return ResponseEntity.ok(resposta);
         } catch (RateLimitException e) {
             log.warn("Limite de requisições do Gemini atingido");
