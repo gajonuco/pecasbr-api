@@ -3,7 +3,6 @@ package com.gajonuco.pecasbr.config;
 import com.gajonuco.pecasbr.service.CatalogoTools;
 import com.gajonuco.pecasbr.service.GeminiAssistant;
 import dev.langchain4j.memory.chat.ChatMemoryProvider;
-import dev.langchain4j.memory.chat.MessageWindowChatMemory;
 import dev.langchain4j.model.chat.ChatModel;
 import dev.langchain4j.model.googleai.GeminiThinkingConfig;
 import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
@@ -38,7 +37,7 @@ public class GeminiConfig {
 
     @Bean
     public ChatMemoryProvider chatMemoryProvider() {
-        return sessionId -> MessageWindowChatMemory.withMaxMessages(20);
+        return sessionId -> new MemoriaPorTurnos(sessionId, 20);
     }
 
     @Bean
