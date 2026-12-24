@@ -54,6 +54,26 @@ class AgenteControllerTest {
     }
 
     @Test
+    void deveRetornar429QuandoOMesmoIpPassaDoLimite() throws Exception {
+        when(agenteService.responder(anyString(), anyString(), any()))
+                .thenReturn(new AgenteMensagemResponse("Olá!", null));
+        String corpo = objectMapper.writeValueAsString(
+                new AgenteMensagemRequest("sessao-limite", "Oi", null));
+        var requisicao = post("/agente/mensagem")
+                .contentType(MediaType.APPLICATION_JSON)
+                .content(corpo)
+                .with(http -> {
+                    http.setRemoteAddr("203.0.113.9");
+                    return http;
+                });
+
+        for (int i = 0; i < 20; i++) {
+            mockMvc.perform(requisicao).andExpect(status().isOk());
+        }
+        mockMvc.perform(requisicao).andExpect(status().isTooManyRequests());
+    }
+
+    @Test
     void deveRetornar429QuandoGeminiAtingeLimiteDeTaxa() throws Exception {
         when(agenteService.responder(anyString(), anyString(), any()))
                 .thenThrow(new RateLimitException("quota excedida"));
