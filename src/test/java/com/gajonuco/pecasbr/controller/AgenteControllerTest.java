@@ -4,6 +4,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.gajonuco.pecasbr.dto.*;
 import com.gajonuco.pecasbr.security.JWTTokenUtil;
 import com.gajonuco.pecasbr.service.AgenteService;
+import com.gajonuco.pecasbr.service.AuditoriaAgenteService;
 import dev.langchain4j.exception.RateLimitException;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -36,6 +37,9 @@ class AgenteControllerTest {
 
     @MockitoBean
     private AgenteService agenteService;
+
+    @MockitoBean
+    private AuditoriaAgenteService auditoria;
 
     @MockitoBean
     private JWTTokenUtil jwtTokenUtil;
