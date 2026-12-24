@@ -50,6 +50,7 @@ public class MyWebApplicationSecurityConfig {
 
                         // --- agente de IA: público (visitante anônimo e cliente autenticado) ---
                         .requestMatchers(HttpMethod.POST, "/agente/mensagem").permitAll()
+                        .requestMatchers(HttpMethod.GET, "/agente/auditoria").hasRole("ADMIN")
 
                         // --- staff-only  —> POST/PUT /cliente ---
                         .requestMatchers(HttpMethod.GET,"/cliente/me").hasRole("CLIENTE")

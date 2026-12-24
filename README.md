@@ -249,6 +249,7 @@ A aplicação segue um padrão clássico em camadas:
 
 ### Agente de atendimento (IA)
 
+- `GET /agente/auditoria` — só `ADMIN`; histórico do agente, com filtros `de`, `ate`, `sessao`, `cliente` e `pagina` (retenção de 90 dias, ver ADR 0004)
 - `POST /agente/mensagem` — público; corpo com `sessionId`, `mensagem` e/ou `resultadoAcao`
 
 ### Pagamentos e webhooks (Asaas)
