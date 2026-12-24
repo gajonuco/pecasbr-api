@@ -370,7 +370,7 @@ Scripts de migração de banco relevantes (executados manualmente em produção,
 - Captura genérica de `Exception` em vários controllers (`ClienteController`, `FreteController`, `FormaPagamentoController` etc.) com `ex.printStackTrace()`/`System.out.println`, em vez de tratamento consistente de erros (ex.: `@ControllerAdvice`).
 - Uso de inteiros para status de `Pedido` (em vez de enum) e setters com `System.out.println` de debug remanescentes (ex.: `Peca#setEstoqueCritico`).
 - Nomes como `Peca` e `CategoriaPeca` ainda carregam o histórico do projeto (nome anterior do pacote, `pecasbr`), mas o domínio atual é moda feminina.
-- `POST /agente/mensagem` é público e não tem controle de taxa ou de custo próprio (apenas trata o `RateLimitException` do provedor). Além disso, `GeminiConfig` mantém `logRequestsAndResponses(true)`, embora o comentário ao lado diga para nunca logar prompts/respostas com dados do cliente.
+- `POST /agente/mensagem` é público e limita as mensagens por IP (`AGENTE_LIMITE_POR_MINUTO`, padrão 20). A contagem fica em memória, por instância, e não há teto global de custo. Atrás de um proxy reverso, o proxy precisa enviar `X-Forwarded-For`.
 - Seis controllers declaram `@CrossOrigin` com origem `*`, o que diverge da política de CORS restrita descrita acima.
 
 ## Próximos passos sugeridos

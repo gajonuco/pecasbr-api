@@ -31,7 +31,7 @@ public class GeminiConfig {
                 .timeout(Duration.ofSeconds(30))
                 .returnThinking(true)
                 .sendThinking(true)
-                .logRequestsAndResponses(true) // nunca logar prompts/respostas com dados do cliente
+                .logRequestsAndResponses(false) // nunca logar prompts/respostas com dados do cliente
                 .build();
     }
 
