@@ -25,7 +25,7 @@ jobs:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: db_projetoreal_test
           MYSQL_USER: springuser
-          MYSQL_PASSWORD: ${{ env.TEST_DB_PASSWORD }}
+          MYSQL_PASSWORD: ci-mysql-descartavel
         ports:
           - 3306:3306
         options: >-
@@ -58,3 +58,36 @@ jobs:
       - name: Lint (Checkstyle — não bloqueia por enquanto)
         run: ./mvnw -B checkstyle:check
         continue-on-error: true
+
+      - name: Empacotar
+        run: ./mvnw -B package -DskipTests
+
+      - name: Guardar o pacote
+        uses: actions/upload-artifact@v7
+        with:
+          name: pacote
+          path: target/java-0.0.1-SNAPSHOT.jar
+          retention-days: 3
+
+  deploy:
+    needs: build-and-test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && vars.DEPLOY_ATIVO == 'true'
+    runs-on: ubuntu-latest
+    concurrency:
+      group: producao
+      cancel-in-progress: false
+    steps:
+      - name: Baixar o pacote
+        uses: actions/download-artifact@v8
+        with:
+          name: pacote
+
+      - name: Publicar no servidor
+        env:
+          CHAVE: ${{ secrets.SSH_PRIVATE_KEY }}
+          SERVIDOR: ${{ secrets.SSH_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          (umask 077; printf '%s\n' "$CHAVE" > ~/.ssh/deploy)
+          printf '%s\n' "$SERVIDOR" > ~/.ssh/known_hosts
+          ssh -i ~/.ssh/deploy -o IdentitiesOnly=yes deploy@147.79.110.97 < java-0.0.1-SNAPSHOT.jar
